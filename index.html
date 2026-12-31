@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=readability-7" />
+  <link rel="stylesheet" href="styles.css?v=admissions-8" />
   <style>
   body {
     margin: 0;
@@ -100,22 +100,12 @@
       <div class="hero-overlay"></div>
       <div class="hero-skyline" aria-hidden="true"></div>
       <div class="hero-content">
-        <span class="eyebrow">BRIGHTON LANGUAGE ACADEMY · TENANCINGO</span>
+        <span class="eyebrow">BRIGHTON LANGUAGE ACADEMY</span>
         <h1>English opens the door to the world.</h1>
         <p>Learn English with confidence through practical, dynamic and communicative classes for kids, teens and adults.</p>
-        <div class="hero-actions">
-          <a class="btn btn-red" href="#courses">Start your English journey</a>
-          <a class="btn btn-light" href="https://wa.me/527227794556?text=Hello%20Brighton%20Language%20Academy!%20I%20would%20like%20more%20information." target="_blank" rel="noopener">Request information</a>
-        </div>
-        <div class="level-strip" aria-label="Course levels">
-          <span>STARTER</span><i>→</i><span>A1</span><i>→</i><span>A2</span><i>→</i><span>B1</span><i>→</i><span>B2</span>
-        </div>
-      </div>
-
-      <div class="hero-side">
         <section id="virtual-campus" class="campus-card" aria-labelledby="campus-title">
           <div class="campus-heading">
-            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v6c3 3 9 3 12 0v-6M22 9v7"/>
             </svg>
             <div>
@@ -132,10 +122,51 @@
               <label for="campus-password">Password</label>
               <input id="campus-password" type="password" placeholder="Enter your password" autocomplete="off">
             </div>
-            <label class="campus-remember"><input type="checkbox"> Remember me</label>
+            
           </fieldset>
+          <div class="campus-tools"><label class="campus-remember"><input type="checkbox" disabled> Remember me</label><a href="https://wa.me/527227794556?text=Hello%20Brighton%2C%20I%20need%20help%20recovering%20my%20campus%20password." target="_blank" rel="noopener">Forgot your password?</a></div>
           <a href="login.html" class="campus-signin">Sign In <span aria-hidden="true">→</span></a>
-          <p id="campus-status" class="campus-status">Use Sign In to open the current login page. Direct login is coming soon.</p>
+          <p id="campus-status" class="campus-status">Sign in on the campus login page. For password recovery, contact Brighton.</p>
+        </section>
+      </div>
+
+      <div class="hero-side">
+        <section id="request-information" class="request-card" aria-labelledby="request-title" lang="en">
+          <h2 id="request-title">Request Information</h2>
+          <p class="request-intro">Let us help you find the right English course.</p>
+          <ol class="request-steps" aria-label="Request progress">
+            <li id="request-step-one" aria-current="step">1. Contact details</li>
+            <li id="request-step-two">2. Course preferences</li>
+          </ol>
+          <form id="brighton-request-form" method="post">
+            <input type="hidden" name="action" value="request">
+            <div class="request-trap" aria-hidden="true"><label for="request-website">Leave blank</label><input name="website" id="request-website" tabindex="-1" autocomplete="off"></div>
+            <fieldset class="request-fields" id="request-contact-fields">
+              <legend class="sr-only">Contact details</legend>
+              <div><label for="request-first">First name(s)</label><input id="request-first" name="firstName" type="text" autocomplete="given-name" placeholder="e.g. Sofia" maxlength="80" required></div>
+              <div><label for="request-last">Last name(s)</label><input id="request-last" name="lastName" type="text" autocomplete="family-name" placeholder="e.g. Garcia Lopez" maxlength="100" required></div>
+              <div><label for="request-email">Email address</label><input id="request-email" name="email" type="email" autocomplete="email" placeholder="e.g. name@example.com" maxlength="180" required></div>
+              <div><label for="request-email-confirm">Confirm email</label><input id="request-email-confirm" name="confirmEmail" type="email" placeholder="Re-enter your email" maxlength="180" required></div>
+              <p class="request-note request-full">For students under 18, use a parent or guardian’s contact details.</p>
+              <div class="request-full"><label for="request-phone">Phone / WhatsApp (optional)</label><input id="request-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 722 XXX XXXX" maxlength="24"></div>
+            </fieldset>
+            <button type="button" class="request-expand" id="request-expand" aria-controls="request-preference-panel" aria-expanded="false"><span><strong>Course preferences</strong><small>Age, English level, learning mode and schedule</small></span><span aria-hidden="true">⌄</span></button>
+            <div id="request-preference-panel" hidden>
+              <fieldset class="request-fields" id="request-preference-fields" disabled>
+                <legend class="sr-only">Course preferences</legend>
+                <div><label for="request-age">Student’s age</label><select id="request-age" name="age" required><option value="">Select age range</option><option>5–7</option><option>8–10</option><option>11–12</option><option>13–15</option><option>16–17</option><option>18–24</option><option>25+</option></select></div>
+                <div><label for="request-level">English level</label><select id="request-level" name="level" required><option value="">Select your level</option><option>Not sure</option><option>Starter / Pre-A1</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
+                <div class="request-full"><span class="request-label" id="request-mode-label">Learning mode</span><div class="request-radios" role="group" aria-labelledby="request-mode-label"><label><input type="radio" name="mode" value="In person" required> In person</label><label><input type="radio" name="mode" value="Online" required> Online</label><label><input type="radio" name="mode" value="Either" required> Either</label></div></div>
+                <div class="request-full"><label for="request-schedule">Preferred schedule</label><select id="request-schedule" name="schedule" required><option value="">Select your preference</option><option>Weekday mornings</option><option>Weekday afternoons</option><option>Weekday evenings</option><option>Saturday mornings</option><option>Flexible / Discuss availability</option></select><p class="request-note">Preferences are subject to group availability.</p></div>
+                <div class="request-full"><label class="request-consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree to be contacted about this request. <a href="#request-privacy" id="request-privacy-link">How we use your data</a></span></label><details id="request-privacy"><summary>Data use</summary><p>Brighton uses your contact details and course preferences to answer your enquiry and discuss suitable classes. Only authorized school staff should access the records. For students under 18, a parent or guardian should submit the request. Contact Brighton at brighton.language.academy@gmail.com to request correction or removal of your information.</p></details></div>
+              </fieldset>
+            </div>
+            <p id="request-feedback" class="request-feedback" role="status" hidden></p>
+            <div class="request-buttons"><button class="btn btn-red request-primary" type="button" id="request-continue">Continue →</button><button class="btn btn-light request-back" type="button" id="request-back" hidden>← Back</button><button class="btn btn-red request-primary" type="submit" id="request-submit" hidden disabled>Send request →</button></div>
+            <p class="request-note request-bottom">No obligation to enrol.</p>
+          </form>
+          <noscript>To request information, contact Brighton via WhatsApp.</noscript>
+          <a class="request-fallback" href="https://wa.me/527227794556?text=Hello%20Brighton%21%20I%20would%20like%20information%20about%20English%20courses." target="_blank" rel="noopener" id="request-fallback" hidden>Contact us on WhatsApp instead →</a>
         </section>
       </div>
     </section>
@@ -207,7 +238,15 @@
     <section id="about" class="section split about">
       <section class="brighton-carousel about-carousel" aria-label="Life at Brighton" aria-roledescription="carousel">
         <div class="carousel-stage">
-          <img class="carousel-photo is-current" src="lab2.webp" alt="Student learning English at Brighton Language Academy">
+          <img class="carousel-photo is-current" src="brighton-life-01.webp" alt="Young learners taking part in a classroom activity" fetchpriority="low">
+          <img class="carousel-photo" src="brighton-life-02.webp" alt="Students practising English together" aria-hidden="true">
+          <img class="carousel-photo" src="brighton-life-03.webp" alt="Classroom instruction at Brighton" aria-hidden="true">
+          <img class="carousel-photo" src="brighton-life-04.webp" alt="Christmas activity at Brighton" aria-hidden="true">
+          <img class="carousel-photo" src="brighton-life-05.webp" alt="Students performing at a Christmas celebration" aria-hidden="true">
+          <img class="carousel-photo" src="brighton-life-06.webp" alt="Students holding Brighton achievement certificates" aria-hidden="true">
+          <img class="carousel-photo" src="brighton-life-07.webp" alt="Students presenting a learning activity" aria-hidden="true">
+          <img class="carousel-photo" src="brighton-life-08.webp" alt="Spelling Bee activity at Brighton" aria-hidden="true">
+          <img class="carousel-photo" src="lab2.webp" aria-hidden="true" alt="Student learning English at Brighton Language Academy">
           <img class="carousel-photo" src="lab1.webp" alt="English learning with technology" aria-hidden="true">
           <img class="carousel-photo" src="kids.webp" alt="Young Brighton students" aria-hidden="true">
           <img class="carousel-photo" src="hero.webp" alt="Brighton Language Academy students" aria-hidden="true">
@@ -328,6 +367,7 @@
   <footer>
     <img src="logo.png" alt="Brighton Language Academy" />
     <p>Brighton Language Academy · Tenancingo, Estado de México</p>
+    <div class="visitor-meter" aria-label="Website visit counter"><span aria-hidden="true">◉</span><span>Website visits</span><strong id="brighton-visit-count" aria-live="polite">—</strong><small id="brighton-visit-status">Counter not connected</small></div>
     <p class="fine">© <span id="year"></span> Brighton Language Academy. All rights reserved.</p>
   </footer>
 
@@ -542,6 +582,7 @@
       question.hidden=true;start.hidden=true;result.hidden=false;
       document.dispatchEvent(new Event('brighton-test-end'));
       $('quick-level').textContent=results[cleared];
+      document.dispatchEvent(new CustomEvent('brighton-level-result',{detail:{level:results[cleared]}}));
       $('quick-score').textContent=correct+' correct / '+attempted+' attempted';
       $('quick-stop-message').textContent=failed
         ? 'The test stopped at question '+attempted+' ('+stages[Math.floor((attempted-1)/8)]+'). Your result is based on the last completed stage.'
@@ -711,5 +752,6 @@
     update();
   })();
   </script>
+  <script src="brighton-admissions.js?v=2" defer></script>
 </body>
 </html>
