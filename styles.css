@@ -210,3 +210,164 @@ footer{text-align:center;padding:38px 20px;background:#fff;color:#566173}footer 
 @media (max-width: 640px) {
   .about-carousel .carousel-stage { height: 335px; }
 }
+
+/* Brighton's gold-edged, navy navigation */
+.topbar {
+  height: auto;
+  min-height: 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px clamp(8px, 1.2vw, 20px);
+  background: #061434;
+  border: 0;
+  backdrop-filter: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
+}
+.topbar .nav {
+  display: flex;
+  position: static;
+  width: 100%;
+  max-width: 1700px;
+  min-width: 0;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  padding: 4px 8px;
+  margin: 0;
+  background: linear-gradient(180deg, #112452 0%, #06163c 50%, #04112c 100%);
+  border: 2px solid #e6bf60;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #fff0ad, 0 2px 5px rgba(0,0,0,.35);
+  font-family: 'Roboto Condensed', 'Arial Narrow', 'DM Sans', sans-serif;
+  font-size: clamp(14px, 1.35vw, 20px);
+  font-weight: 700;
+}
+.topbar .nav-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  position: relative;
+}
+.topbar .nav-item + .nav-item::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: linear-gradient(to bottom, #f9eac4, #ad8b49);
+}
+.topbar .nav-item > a,
+.topbar .nav-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, .65vw, 12px);
+  padding: 8px clamp(6px, .8vw, 14px);
+  min-height: 47px;
+  background: none;
+  color: #fff;
+  text-shadow: 0 1px 2px #02081d;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.topbar .nav-item > a:hover,
+.topbar .nav-trigger:hover,
+.topbar .nav-item.is-open > .nav-trigger { color: #ffe8aa; }
+.topbar .nav-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(25px, 2.5vw, 35px);
+  height: clamp(25px, 2.5vw, 35px);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
+}
+.topbar .nav-chevron { width: 9px; height: 6px; flex: 0 0 auto; color: #e6bf60; margin-left: -2px; }
+.topbar .nav-whatsapp > a {
+  min-height: 40px;
+  margin: 0 3px 0 7px;
+  padding: 5px 12px;
+  background: linear-gradient(#ed233b, #c20c22 55%, #940a18);
+  box-shadow: inset 0 1px 1px #ff7787, 0 1px 2px #02091b;
+  border: 1px solid #f6424e;
+  border-radius: 999px;
+}
+.topbar .nav-whatsapp .nav-icon { width: 27px; height: 27px; }
+.topbar .nav-whatsapp > a:hover { background: linear-gradient(#d91532,#950818); color: #fff; }
+.topbar .nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 235px;
+  max-width: 300px;
+  padding: 6px;
+  background: #06183c;
+  border: 1px solid #d4af37;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, .25);
+  z-index: 55;
+}
+.topbar .nav-has-menu:nth-last-child(-n+3) .nav-dropdown { left: auto; right: 0; }
+.topbar .nav-dropdown[hidden] { display: none !important; }
+.topbar .nav-dropdown a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  color: #fff;
+  text-shadow: none;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+.topbar .nav-dropdown a + a { border-top: 1px solid rgba(220,190,112,.16); }
+.topbar .nav-dropdown a:hover { background: #172f5b; color: #ffe8aa; }
+.topbar .nav-dropdown small { color: #e7c97c; font-size: 12px; font-weight: 600; }
+.topbar .nav button:focus-visible,
+.topbar .nav a:focus-visible,
+.topbar .menu-toggle:focus-visible { outline: 2px solid #ffe8aa; outline-offset: 2px; border-radius: 5px; }
+.topbar .menu-toggle { display: none; }
+main [id] { scroll-margin-top: 88px; }
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .topbar .nav { font-size: 14px; padding: 3px 5px; }
+  .topbar .nav-item > a, .topbar .nav-trigger { gap: 5px; padding-left: 6px; padding-right: 6px; }
+  .topbar .nav-icon { width: 25px; height: 25px; }
+  .topbar .nav-whatsapp > a { padding: 5px 9px; margin-left: 5px; }
+}
+@media (max-width: 1000px) {
+  .topbar { padding: 7px 14px; justify-content: flex-end; background: #06183c; border-bottom: 2px solid #d4af37; }
+  .topbar .menu-toggle {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid #e6bf60; border-radius: 8px;
+    background: #06183c; color: white;
+    font: 700 17px 'Roboto Condensed','Arial Narrow',sans-serif;
+    padding: 8px 14px; cursor: pointer;
+  }
+  .topbar .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    width: 100%; max-height: calc(100vh - 65px); overflow-y: auto;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    gap: 0; padding: 8px 12px 14px; border-radius: 0 0 12px 12px;
+    border: 1px solid #d4af37; font-size: 18px;
+  }
+  .topbar .nav.open { display: flex; }
+  .topbar .nav-item { display: block; flex: 0 0 auto; }
+  .topbar .nav-item + .nav-item::before { display: none; }
+  .topbar .nav-item + .nav-item { border-top: 1px solid rgba(220,190,112,.24); }
+  .topbar .nav-item > a, .topbar .nav-trigger {
+    width: 100%; justify-content: flex-start; gap: 13px; padding: 10px 12px; min-height: 48px;
+  }
+  .topbar .nav-chevron { margin-left: auto; }
+  .topbar .nav-dropdown { position: static; min-width: 0; max-width: none; padding: 4px 8px 6px 36px; box-shadow: none; border: none; background: #10254c; border-radius: 7px; }
+  .topbar .nav-whatsapp > a { width: auto; margin: 8px 4px 4px; padding: 8px 12px; }
+}
