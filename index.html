@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=admissions-8" />
+  <link rel="stylesheet" href="styles.css?v=admissions-9" />
   <style>
   body {
     margin: 0;
@@ -94,6 +94,9 @@
       <div class="nav-item nav-whatsapp"><a href="https://wa.me/527227794556?text=Hello%20Brighton%20Language%20Academy%21%20I%20would%20like%20more%20information." target="_blank" rel="noopener"><svg class="nav-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M28.5 14.5A12.5 12.5 0 0 1 10 25.5l-7 2 2.1-6.7a12.5 12.5 0 1 1 23.4-6.3z"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M11 9c-2 1-2 3-1 5 2 4 5 7 9 8 2 .5 4-1 4-3l-4-2-2 2c-3-1-5-3-6-6l2-2z"/></svg><span>WhatsApp</span></a></div>
     </nav>
   </header>
+  <div class="top-visit-strip">
+    <div class="top-visitor-meter" aria-label="Website visit counter"><span class="visitor-label"><span aria-hidden="true">◉</span> Website visits</span><strong id="brighton-visit-count-top" aria-live="polite">—</strong><small id="brighton-visit-status-top">Connecting…</small></div>
+  </div>
 
   <main>
     <section id="home" class="hero">
@@ -156,8 +159,20 @@
                 <legend class="sr-only">Course preferences</legend>
                 <div><label for="request-age">Student’s age</label><select id="request-age" name="age" required><option value="">Select age range</option><option>5–7</option><option>8–10</option><option>11–12</option><option>13–15</option><option>16–17</option><option>18–24</option><option>25+</option></select></div>
                 <div><label for="request-level">English level</label><select id="request-level" name="level" required><option value="">Select your level</option><option>Not sure</option><option>Starter / Pre-A1</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div>
-                <div class="request-full"><span class="request-label" id="request-mode-label">Learning mode</span><div class="request-radios" role="group" aria-labelledby="request-mode-label"><label><input type="radio" name="mode" value="In person" required> In person</label><label><input type="radio" name="mode" value="Online" required> Online</label><label><input type="radio" name="mode" value="Either" required> Either</label></div></div>
-                <div class="request-full"><label for="request-schedule">Preferred schedule</label><select id="request-schedule" name="schedule" required><option value="">Select your preference</option><option>Weekday mornings</option><option>Weekday afternoons</option><option>Weekday evenings</option><option>Saturday mornings</option><option>Flexible / Discuss availability</option></select><p class="request-note">Preferences are subject to group availability.</p></div>
+                <div class="request-full"><span class="request-label" id="request-mode-label">Learning mode</span><div class="request-radios" role="group" aria-labelledby="request-mode-label"><label><input type="radio" name="mode" value="In person" required> In person</label><label><input type="radio" name="mode" value="Online" required> Online</label></div></div>
+                <div class="request-full request-schedule-editor" id="request-schedule-editor">
+                  <span class="request-label" id="request-days-label">Preferred days and times</span>
+                  <p class="request-note" id="request-schedule-help">Choose a day, then select one or more time slots. Repeat for other days.</p>
+                  <div class="request-day-tabs" id="request-day-tabs" role="group" aria-labelledby="request-days-label">
+                    <button type="button" data-day="Monday" aria-pressed="true">Mon</button><button type="button" data-day="Tuesday" aria-pressed="false">Tue</button><button type="button" data-day="Wednesday" aria-pressed="false">Wed</button><button type="button" data-day="Thursday" aria-pressed="false">Thu</button><button type="button" data-day="Friday" aria-pressed="false">Fri</button><button type="button" data-day="Saturday" aria-pressed="false">Sat</button><button type="button" data-day="Sunday" aria-pressed="false">Sun</button>
+                  </div>
+                  <div class="request-time-panel">
+                    <span class="request-label" id="request-active-day">Monday</span>
+                    <div class="request-time-slots" id="request-time-slots" role="group" aria-labelledby="request-active-day" aria-describedby="request-schedule-help"></div>
+                  </div>
+                  <input type="hidden" name="schedule" id="request-schedule" value="">
+                  <div class="request-weekly-summary" aria-live="polite" aria-atomic="true"><div class="request-weekly-total"><span>Total weekly hours</span><strong id="request-weekly-hours">0 h</strong></div><ul id="request-weekly-summary"></ul><p class="request-note">Preferences are subject to group availability. Times are local to Brighton.</p></div>
+                </div>
                 <div class="request-full"><label class="request-consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree to be contacted about this request. <a href="#request-privacy" id="request-privacy-link">How we use your data</a></span></label><details id="request-privacy"><summary>Data use</summary><p>Brighton uses your contact details and course preferences to answer your enquiry and discuss suitable classes. Only authorized school staff should access the records. For students under 18, a parent or guardian should submit the request. Contact Brighton at brighton.language.academy@gmail.com to request correction or removal of your information.</p></details></div>
               </fieldset>
             </div>
@@ -367,7 +382,7 @@
   <footer>
     <img src="logo.png" alt="Brighton Language Academy" />
     <p>Brighton Language Academy · Tenancingo, Estado de México</p>
-    <div class="visitor-meter" aria-label="Website visit counter"><span aria-hidden="true">◉</span><span>Website visits</span><strong id="brighton-visit-count" aria-live="polite">—</strong><small id="brighton-visit-status">Counter not connected</small></div>
+    <div class="visitor-meter" aria-label="Website visit counter"><span aria-hidden="true">◉</span><span>Website visits</span><strong id="brighton-visit-count">—</strong><small id="brighton-visit-status">Connecting…</small></div>
     <p class="fine">© <span id="year"></span> Brighton Language Academy. All rights reserved.</p>
   </footer>
 
@@ -752,6 +767,6 @@
     update();
   })();
   </script>
-  <script src="brighton-admissions.js?v=2" defer></script>
+  <script src="brighton-admissions.js?v=3" defer></script>
 </body>
 </html>
