@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=quick-4" />
+  <link rel="stylesheet" href="styles.css?v=quick-5" />
   <style>
   body {
     margin: 0;
@@ -148,28 +148,29 @@
             <div><span class="kicker">FREE ENGLISH QUICK TEST</span><h2 id="quick-title">What's your English level?</h2></div>
           </div>
           <div id="quick-start" class="quick-start">
-            <p>Answer 40 questions and discover your estimated English level.</p>
-            <div class="quick-facts"><span>40 questions</span><span>Starter–B2</span><span>Free</span></div>
-            <p class="quick-note">Grammar, vocabulary, functional language and short reading. This is an informal estimate, not an official certification.</p>
+            <p>Challenge yourself through five stages and discover your estimated English level.</p>
+            <div class="quick-facts"><span>Up to 40 questions</span><span>Starter–C1</span><span>Free</span></div>
+            <p class="quick-note">Five stages of eight questions. Every correct answer takes you forward. One incorrect answer ends the test and shows the last level you completed. No time limit. This is an informal estimate, not a certification.</p>
             <button type="button" class="btn btn-red quick-primary" id="quick-begin">Start Quick Test <span aria-hidden="true">→</span></button>
           </div>
           <div id="quick-question" hidden>
-            <div class="quick-progress-label"><span id="quick-count">Question 1 of 40</span><span id="quick-answered">0 answered</span></div>
+            <div class="quick-stage"><span id="quick-stage-name">Stage 1 · A1</span><span id="quick-stage-count">1 of 8 in this stage</span></div>
+            <div class="quick-progress-label"><span id="quick-count">Question 1 of 40</span><span id="quick-answered">0 correct</span></div>
             <progress id="quick-progress" value="0" max="40" aria-label="Questions answered"></progress>
             <h3 id="quick-prompt" tabindex="-1"></h3>
             <div id="quick-answers" class="quick-answers" role="group" aria-labelledby="quick-prompt"></div>
             <div class="quick-navigation">
-              <button type="button" class="quick-secondary" id="quick-back">← Back</button>
-              <button type="button" class="btn btn-red quick-primary" id="quick-next" disabled>Next →</button>
+              <button type="button" class="btn btn-red quick-primary" id="quick-next" disabled>Confirm answer →</button>
             </div>
           </div>
           <div id="quick-result" hidden aria-live="polite">
             <p class="result-eyebrow">Your estimated level</p>
             <div class="quick-level" id="quick-level" tabindex="-1"></div>
             <p class="quick-score" id="quick-score"></p>
+            <p id="quick-stop-message" class="quick-stop-message"></p>
             <div id="quick-breakdown" class="quick-breakdown"></div>
             <p id="quick-recommendation" class="quick-recommendation"></p>
-            <p class="quick-note">This quick test does not assess speaking, listening or extended writing. Confirm your level through a complete placement assessment.</p>
+            <p class="quick-note">This is an informal, preliminary estimate based on a strict progression rule. It is not a validated CEFR placement test or a certification, and does not assess speaking, listening or extended writing.</p>
             <a class="btn btn-red quick-primary" href="#placement-test">Ask about the Placement Test</a>
             <button type="button" class="quick-secondary quick-restart" id="quick-restart">Take the test again</button>
           </div>
@@ -479,96 +480,90 @@
   </script>
   <script>
   (() => {
-    const questions = [["Choose the correct greeting at 8 a.m.","Good morning!","Good night!","Goodbye!","See you tomorrow!"],["My name ___ Alex.","is","am","are","be"],["This is my sister. ___ name is Emma.","Her","His","Their","Your"],["Which word means a number?","seven","green","Monday","chair"],["There are three ___ on the desk.","books","book","bookes","booking"],["A: How are you? B: ___","I'm fine, thanks.","It's Monday.","I'm twelve years ago.","Yes, it is."],["The opposite of hot is ___.","cold","tall","fast","old"],["Read: Mia is 10. Her brother is 8. Who is older?","Mia","Her brother","They are the same age.","We don't know."],["I usually ___ breakfast at seven.","have","has","having","am have"],["Does your father work on Saturdays?","Yes, he does.","Yes, he is.","Yes, he do.","Yes, he has."],["Listen! The children ___ a song.","are singing","sing every day","is singing","sings"],["There isn't ___ milk in the fridge.","any","many","a","some of"],["A: Can you swim? B: ___","Yes, I can.","Yes, I do.","Yes, I am.","Yes, I swim can."],["The bank is ___ the pharmacy and the cafe.","between","on","during","from"],["We went to the park ___.","yesterday","every morning now","next week","tomorrow"],["Read: The shop opens at 9 and closes at 6. It's 7 p.m. now. What can you say?","The shop is closed.","The shop opens in one hour.","The shop is open.","The shop closes at 9."],["My new laptop is ___ than my old one.","faster","more fast","fastest","as fast as"],["I can't find my keys. Have you seen ___?","them","they","it","their"],["A: What are you going to do this weekend? B: ___","I'm going to visit my cousin.","I visited my cousin last year.","I usually go on Mondays.","I visit yesterday."],["We ___ dinner when the lights went out.","were having","have had","are having","will have"],["You ___ use your phone during the exam.","mustn't","don't have","aren't going","shouldn't to"],["Would you like ___ water?","some","many","a few","any of"],["A: I can't understand this word. B: ___","Why don't you look it up?","I don't mind you.","You're welcome.","It's not my turn."],["Read: Leo bought a ticket online, but the concert was canceled. He received his money back. What happened?","He got a refund.","He missed the bus.","He bought another ticket.","He paid twice."],["I've known Daniel ___ we were children.","since","for","during","until"],["If it rains tomorrow, we ___ the game indoors.","will play","would play yesterday","played","have played"],["The window ___ by the storm last night.","was broken","broke it","has breaking","is break"],["I enjoy ___ new languages in my free time.","learning","learn","to learning","learned"],["She asked me where ___.","I lived","did I live","do I live","was I live"],["You look tired. You ___ take a break.","should","would have","might to","must to"],["What does 'give up' mean in this sentence? Don't give up when things get difficult.","Stop trying","Give someone a gift","Look up a word","Start again immediately"],["Read: Although Sam had prepared carefully, he felt nervous before his talk. Once he began, he relaxed. How did Sam feel after he started speaking?","More comfortable","More nervous","Confused about the topic","Unprepared"],["If I'd known the event was postponed, I ___ the tickets.","wouldn't have bought","wouldn't buy","hadn't bought","won't have bought"],["By the time we arrived, the presentation ___.","had already started","has already started","already starts","would start yesterday"],["I'd rather you ___ me before making that decision.","asked","ask to","will ask","have asking"],["Despite ___ little experience, she managed the project successfully.","having","have","she has","to have"],["The report, ___ findings were surprising, was published last week.","whose","which","who","that"],["The company is considering ___ its working hours to improve flexibility.","reducing","to reduce","reduce","having reduce"],["Choose the most natural response: 'I'm not convinced the new policy will solve the problem.'","I see your point, but it might be worth trying.","Yes, I agree that you are convinced.","Never mind, it has solved yesterday.","I don't know what is a policy."],["Read: The author acknowledges that remote work saves commuting time, yet argues that regular face-to-face contact strengthens collaboration. What is the author's position?","Remote work has benefits, but in-person contact also matters.","Remote work always makes collaboration worse.","Commuting is more important than collaboration.","The author rejects every form of remote work."]];
-    const levels = ['Starter','A1','A2','B1','B2'];
+    const questions = [["A: Hi! What's your name?\nB: ___","I'm Mia.","I'm fine, thanks.","I'm from Mexico.","I'm twelve."],["A: How old is your brother?\nB: ___","He's ten.","He's at school.","He's my brother.","He's happy."],["At a cafe, you want a glass of water. What do you say?","Can I have some water, please?","Where is my water bottle?","I don't like water.","Do you drink water every day?"],["A: What time is your English class?\nB: ___","At four o'clock.","On the second floor.","With my friends.","For English."],["A: Is that your notebook?\nB: Yes, ___.","it's mine.","they're mine.","I'm it.","I do."],["A: Can your sister ride a bike?\nB: No, ___.","she can't.","she doesn't have.","she isn't riding.","she can go."],["Your friend texts: 'I'm at the library. Come at 5.' What does your friend want?","To meet you at the library at 5.","To leave the library at 5.","To call you tomorrow.","To borrow your library card."],["A: Excuse me, where's the restroom?\nB: ___","It's next to the stairs.","It's my favorite room.","I'm in the classroom.","It's time to go."],["A: Sorry I'm late. The bus didn't come.\nB: ___","That's okay. Come in.","I hope the bus is late.","Yes, I am on the bus.","Don't mention you're sorry yesterday."],["You are in a shop and need a larger shirt. What do you ask?","Do you have this in a larger size?","Can I make this shirt large?","When did you buy your shirt?","How much bigger was your shop?"],["A: What did you do last weekend?\nB: ___","I visited my grandparents.","I'm going to visit them next Friday.","I visit them every Sunday.","I'm visiting them right now."],["A: Would you like to go to the movies on Saturday?\nB: You are busy but want to go another day. What do you say?","I can't on Saturday. How about Sunday?","I didn't go last Saturday.","I never like my weekends.","Yes, I'm free on Saturday."],["Your phone battery is almost dead. You need to charge it. What do you ask?","Can I use your charger for a minute?","Can you close my battery?","Do you have my phone number?","Can you turn up the volume?"],["A: How do I get to the station?\nB: Go straight ahead and turn left at the bank.\nWhat should you do?","Walk forward until the bank, then turn left.","Turn left now and then find the bank.","Walk past the station to the bank.","Take the first right."],["A: I have a terrible headache.\nB: ___","You should rest for a while.","You must buy new shoes.","You don't need to sleep ever.","I think you should run faster."],["A sign says: 'Please return all borrowed books by Friday.' What does it mean?","Bring the books back no later than Friday.","Don't borrow books until Friday.","Buy your books on Friday.","Return the books after Friday only."],["You forgot to send your group the homework. What is the most appropriate message?","Sorry, I forgot to send it. I'll share it now.","You have to forget the homework too.","I already sent it tomorrow.","It's not important, so do it yourself."],["A: I've been trying to learn new vocabulary, but I keep forgetting it.\nB: ___","Have you tried using the words in real sentences?","You could stop learning every new word forever.","That means you remembered all the words.","You should have a different weekend."],["A: Could you tell me where the bus station is?\nB: You don't know the answer. What do you say?","I'm not sure, but you could ask at the information desk.","No, it isn't a bus.","I know where I went yesterday.","Yes, do you tell me?"],["Your teammate says, 'If we finish the slides tonight, we can practice tomorrow.' What is the plan?","Complete the slides tonight and rehearse the next day.","Practice tonight before doing the slides.","Cancel the presentation tomorrow.","Wait until tomorrow to start both tasks."],["A: I didn't enjoy the concert as much as I expected.\nB: ___","Really? What didn't you like about it?","That's great that it was perfect.","How long will you expect tomorrow?","Yes, I didn't expect you to enjoy next week."],["A teacher says, 'You may submit your project on Monday, provided you email me before Friday.' What must you do?","Email the teacher before Friday to submit on Monday.","Submit the project before Friday without emailing.","Email the teacher on Monday after submitting.","Submit on Monday without any condition."],["You disagree with a friend's suggestion but want to stay polite. What do you say?","I see what you mean, but I think another option might work better.","You're completely wrong, so stop talking.","I don't have any suggestion, so I agree with everything.","I don't want to hear what you think."],["A: What happened to your travel plans?\nB: Our flight was canceled, so we had to stay another night.\nWhy did they stay longer?","They couldn't take their scheduled flight.","They wanted to visit another city.","They missed their flight because they overslept.","They decided to cancel their hotel."],["You receive the wrong item after an online purchase. Which message is most effective?","I received a different item from the one I ordered. Could you arrange a replacement?","You always make mistakes. Send me everything again.","I would like to order the same wrong thing again.","I haven't placed an order, but give me a refund."],["A colleague says, 'I wouldn't rule out working from home, but I'd want a trial period first.' What is their attitude?","They're open to the idea if it can be tested first.","They have rejected working from home.","They want to work from home permanently immediately.","They think a trial period is unnecessary."],["A: I wish I'd booked the tickets earlier. They cost twice as much now.\nWhat does the speaker mean?","They regret not buying the tickets sooner.","They are glad they waited.","They have already bought cheaper tickets.","They wish the tickets were available next year."],["During a meeting, you need to clarify a point without interrupting rudely. What do you say?","Sorry to interrupt, but could you clarify what you mean by that?","Stop for a second. That makes no sense.","You must repeat everything because I wasn't listening.","Let's forget what you said and change the topic."],["A friend says, 'I'd have joined you if you'd told me about the trip.' What can you infer?","Your friend didn't know about the trip in time.","Your friend went on the trip with you.","Your friend refused an invitation.","Your friend is planning another trip."],["A client writes, 'While we appreciate your proposal, we're not in a position to commit at this stage.' What is the client saying?","They like the proposal but cannot agree to it yet.","They have agreed to all the terms.","They dislike the proposal and will never consider it.","They want to start the project immediately."],["A: The new schedule might save time, but it could place extra pressure on some students.\nB: You want to suggest an alternative. What do you say?","Why don't we try it with one group first and see how it goes?","Then we should ignore those students completely.","We already know that every student will enjoy it.","The schedule must remain exactly the same forever."],["Read: The museum extended its opening hours to attract more visitors. Attendance rose slightly, but operating costs increased considerably. What conclusion is best supported?","The longer hours brought more visitors, but at a potentially high cost.","The museum lost every visitor after extending its hours.","Attendance increased dramatically while costs fell.","The museum reduced its opening hours due to higher costs."],["In a formal meeting, a director says, 'I'm not entirely persuaded that the benefits outweigh the risks.' What is the most accurate interpretation?","The director has reservations about whether the advantages justify the risks.","The director is certain the proposal has no benefits whatsoever.","The director has accepted the proposal without conditions.","The director regards the risks as insignificant."],["You need to explain a missed deadline to a client without shifting blame. Which response is most professional?","We underestimated the time required. I apologize and will provide a revised schedule by noon.","The deadline was missed because other people made mistakes, not me.","We could meet it if we had less work yesterday.","There is no point discussing the delay; you'll get it eventually."],["A colleague comments, 'The findings are compelling, albeit based on a relatively small sample.' What is the colleague doing?","Acknowledging the strength of the findings while qualifying their reliability.","Dismissing the findings on the grounds that they are entirely invalid.","Claiming that sample size has no bearing on the findings.","Insisting that the study's conclusions are unquestionably definitive."],["A manager says, 'Had we been informed of the changes in advance, we could have made alternative arrangements.' What is implied?","The team lacked advance notice and missed the opportunity to make other arrangements.","The team was informed well in advance and declined to make changes.","The team made alternative arrangements before the changes occurred.","The changes have not yet been announced."],["In a discussion, someone argues, 'There is little evidence to suggest the policy has achieved its intended outcomes.' Which reply challenges the argument while remaining nuanced?","That may be true, but the absence of clear evidence does not necessarily establish that the policy has failed.","No evidence means the policy has definitely failed, so we're finished.","If no evidence exists, the policy must inevitably have succeeded.","We cannot discuss the policy unless everyone shares the same opinion."],["A committee writes, 'We are inclined to proceed, subject to the outstanding concerns being adequately addressed.' What is the condition?","The concerns must be resolved satisfactorily before proceeding.","The decision to continue is final irrespective of concerns.","The committee will abandon the proposal once the concerns are resolved.","The committee requires no additional discussion before proceeding."],["A reviewer states, 'The article offers a timely perspective, though its treatment of competing explanations leaves much to be desired.' What is the reviewer's assessment?","The topic is relevant, but the discussion of alternative explanations is inadequate.","The article's consideration of alternative explanations is exceptionally thorough.","The article is outdated but otherwise flawless.","The reviewer rejects the article solely because of its publication date."],["Read: A school introduced flexible learning hours. Initial surveys showed strong enthusiasm, yet participation declined over time. The report cautions that the decline may reflect scheduling conflicts rather than reduced motivation. Which interpretation best respects the evidence?","The decline is real, but the cause is uncertain; scheduling conflicts are a plausible explanation.","The surveys prove that students have lost interest in learning.","The school should abandon flexibility because participation necessarily decreases.","Scheduling conflicts have been conclusively ruled out by the report."]];
+    const stages = ['A1','A2','B1','B2','C1'];
+    const results = ['Starter',...stages];
     const summaries = [
-      'Start with essential vocabulary and simple everyday expressions.',
-      'Build confidence with basic conversations and everyday grammar.',
-      'Practice everyday communication and expand your range of vocabulary.',
-      'Develop independence in real-life conversations and longer texts.',
-      'Challenge yourself with more complex language and a complete skills assessment.'
+      'Begin with essential vocabulary and simple everyday English.',
+      'You have cleared the A1 stage. Build confidence in routine communication.',
+      'You have cleared the A2 stage. Practice longer everyday interactions.',
+      'You have cleared the B1 stage. Work toward more independent, fluent communication.',
+      'You have cleared the B2 stage. Develop more precise and nuanced English.',
+      'You cleared every stage. A complete assessment can help confirm whether C1 is appropriate.'
     ];
     const $ = id => document.getElementById(id);
-    const start = $('quick-start'), question = $('quick-question'), result = $('quick-result');
-    if (!start || !question || !result) return;
-    let index = 0, answers = [], order = [];
-    function shuffledOptions(item) {
-      const options = item.slice(1).map((text, n) => ({text, correct:n===0}));
-      for(let i=options.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        [options[i],options[j]]=[options[j],options[i]];
-      }
-      return options;
+    const start=$('quick-start'), question=$('quick-question'), result=$('quick-result');
+    if(!start||!question||!result)return;
+    let index=0,selected=null,correct=0,attempted=0,order=[],finished=false;
+    function shuffledOptions(item){
+      const a=item.slice(1).map((text,n)=>({text,correct:n===0}));
+      for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+      return a;
     }
-    function begin() {
-      index=0;
-      answers=Array(questions.length).fill(null);
+    function begin(){
+      index=0;selected=null;correct=0;attempted=0;finished=false;
       order=questions.map(shuffledOptions);
-      start.hidden=true; result.hidden=true; question.hidden=false;
+      start.hidden=true;result.hidden=true;question.hidden=false;
       render(true);
     }
-    function render(focus=false) {
-      const answered=answers.filter(a=>a!==null).length;
+    function render(focus){
+      selected=null;
+      const stage=Math.floor(index/8);
+      $('quick-stage-name').textContent='Stage '+(stage+1)+' · '+stages[stage];
+      $('quick-stage-count').textContent=(index%8+1)+' of 8 in this stage';
       $('quick-count').textContent='Question '+(index+1)+' of '+questions.length;
-      $('quick-answered').textContent=answered+' answered';
-      $('quick-progress').value=answered;
+      $('quick-answered').textContent=correct+' correct';
+      $('quick-progress').value=correct;
       $('quick-prompt').textContent=questions[index][0];
-      const container=$('quick-answers');
-      container.replaceChildren();
+      const container=$('quick-answers');container.replaceChildren();
       order[index].forEach((opt,n)=>{
-        const b=document.createElement('button');
-        b.type='button'; b.className='quick-option';
-        b.setAttribute('aria-pressed',String(answers[index]===n));
-        const letter=document.createElement('span'); letter.className='option-letter';letter.textContent=String.fromCharCode(65+n);
-        const label=document.createElement('span');label.textContent=opt.text;
-        b.append(letter,label);
+        const b=document.createElement('button');b.type='button';b.className='quick-option';b.setAttribute('aria-pressed','false');
+        const letter=document.createElement('span');letter.className='option-letter';letter.textContent=String.fromCharCode(65+n);
+        const label=document.createElement('span');label.textContent=opt.text;b.append(letter,label);
         b.addEventListener('click',()=>{
-          answers[index]=n;
+          if(finished)return;
+          selected=n;
           [...container.children].forEach((child,i)=>child.setAttribute('aria-pressed',String(i===n)));
-          const count=answers.filter(a=>a!==null).length;
-          $('quick-progress').value=count;
-          $('quick-answered').textContent=count+' answered';
           $('quick-next').disabled=false;
         });
         container.append(b);
       });
-      $('quick-back').disabled=index===0;
-      $('quick-next').disabled=answers[index]===null;
-      $('quick-next').textContent=index===questions.length-1?'See my result →':'Next →';
-      if(focus) $('quick-prompt').focus();
+      $('quick-next').disabled=true;
+      $('quick-next').textContent='Confirm answer →';
+      if(focus)$('quick-prompt').focus();
     }
-    function estimate(scores) {
-      let level=0;
-      for(let i=1;i<levels.length;i++){
-        if(scores[i]>=6 && scores.slice(0,i).every(n=>n>=5)) level=i;
-      }
-      return level;
-    }
-    function finish() {
-      if(answers.some(a=>a===null)) return;
-      const bands=levels.map((_,b)=>answers.slice(b*8,(b+1)*8).reduce((count,a,j)=>count+(order[b*8+j][a].correct?1:0),0));
-      const score=bands.reduce((sum,n)=>sum+n,0), level=estimate(bands);
-      question.hidden=true; start.hidden=true; result.hidden=false;
-      $('quick-level').textContent=levels[level];
-      $('quick-score').textContent=score+' / 40 correct';
-      $('quick-recommendation').textContent=summaries[level];
-      const rows=$('quick-breakdown');
-      rows.replaceChildren();
-      levels.forEach((label,i)=>{
-        const row=document.createElement('div'); row.className='quick-band';
+    function finish(failed){
+      finished=true;
+      const cleared=Math.floor(correct/8);
+      question.hidden=true;start.hidden=true;result.hidden=false;
+      $('quick-level').textContent=results[cleared];
+      $('quick-score').textContent=correct+' correct / '+attempted+' attempted';
+      $('quick-stop-message').textContent=failed
+        ? 'The test stopped at question '+attempted+' ('+stages[Math.floor((attempted-1)/8)]+'). Your result is based on the last completed stage.'
+        : 'Congratulations! All 40 answers are correct.';
+      $('quick-recommendation').textContent=summaries[cleared];
+      const rows=$('quick-breakdown');rows.replaceChildren();
+      stages.forEach((label,i)=>{
+        const row=document.createElement('div');row.className='quick-stage-result';
         const name=document.createElement('span');name.textContent=label;
-        const bar=document.createElement('progress');bar.max=8;bar.value=bands[i];bar.setAttribute('aria-label',label+' correct answers');
-        const value=document.createElement('span');value.textContent=bands[i]+'/8';
-        row.append(name,bar,value); rows.append(row);
+        const value=document.createElement('span');
+        if(i<cleared){value.textContent='8/8 · Passed';value.className='stage-passed';}
+        else if(failed&&i===cleared){value.textContent=(correct%8)+'/8 correct · Stopped';value.className='stage-stopped';}
+        else{value.textContent='Not reached';value.className='stage-unreached';}
+        row.append(name,value);rows.append(row);
       });
       $('quick-level').focus();
     }
     $('quick-begin').addEventListener('click',begin);
     $('quick-restart').addEventListener('click',begin);
-    $('quick-back').addEventListener('click',()=>{if(index>0){index--;render(true);}});
     $('quick-next').addEventListener('click',()=>{
-      if(answers[index]===null)return;
-      if(index<questions.length-1){index++;render(true);}else finish();
+      if(finished||selected===null)return;
+      $('quick-next').disabled=true;
+      attempted++;
+      if(!order[index][selected].correct){finish(true);return;}
+      correct++;
+      if(correct===questions.length){finish(false);return;}
+      index++;render(true);
     });
   })();
   </script>

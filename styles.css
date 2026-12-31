@@ -427,3 +427,19 @@ main [id] { scroll-margin-top: 88px; }
 @media (max-width: 380px) { .brighton-practice { padding-left:12px; padding-right:12px; } .practice-card { padding:16px; } .video-controls { gap:4px; } .video-dot { width:24px; } .video-pause { padding:6px; } .video-arrow { width:40px; } }
 
 .quick-card #quick-prompt, .quick-card #quick-level { scroll-margin-top: 100px; }
+
+/* Brighton institutional red backdrop; staged communicative Quick Test. */
+.brighton-practice { background: var(--red); }
+.brighton-practice .practice-card { box-shadow: 0 14px 28px rgba(69,3,15,.24); }
+.quick-stage { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; margin:0 0 14px; border-radius:8px; background:#0b2453; color:#fff; font-size:13px; font-weight:700; }
+.quick-stage span:last-child { font-size:12px; color:#dbe6f8; font-weight:600; text-align:right; }
+.quick-card #quick-prompt { white-space:pre-line; }
+.quick-option { align-items:flex-start; }
+.quick-option .option-letter { align-self:center; }
+.quick-navigation { grid-template-columns:minmax(0,1fr); }
+.quick-stage-result { display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #e4e8f1; padding:8px 0; color:#08285f; font-size:14px; font-weight:700; }
+.quick-stage-result span:last-child { font-size:12px; text-align:right; }
+.stage-passed { color:#187345; }
+.stage-stopped { color:#b3192e; }
+.stage-unreached { color:#687387; }
+.quick-card .quick-stop-message { font-size:14px; line-height:1.5; text-align:center; color:#435269; }
