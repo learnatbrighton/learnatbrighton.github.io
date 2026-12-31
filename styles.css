@@ -371,3 +371,59 @@ main [id] { scroll-margin-top: 88px; }
   .topbar .nav-dropdown { position: static; min-width: 0; max-width: none; padding: 4px 8px 6px 36px; box-shadow: none; border: none; background: #10254c; border-radius: 7px; }
   .topbar .nav-whatsapp > a { width: auto; margin: 8px 4px 4px; padding: 8px 12px; }
 }
+
+/* Free practice: Quick Test and YouTube channel carousel */
+.brighton-practice { background: #f5f7fb; padding-top: clamp(32px,5vw,62px); padding-bottom: clamp(32px,5vw,62px); }
+.practice-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:start; }
+.practice-card { min-width:0; background:white; border:1px solid #e1e6f0; border-top:4px solid #b78435; border-radius:16px; padding:clamp(20px,3vw,32px); box-shadow:0 14px 30px rgba(7,31,66,.08); }
+.practice-card-heading { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.practice-card-heading .kicker { font-size:11px; letter-spacing:.12em; }
+.practice-card-heading h2 { font-family:"Libre Baskerville",Georgia,serif; color:var(--navy); font-size:clamp(21px,2.4vw,31px); line-height:1.2; margin:4px 0 0; }
+.practice-symbol { flex:0 0 46px; width:46px; height:46px; display:grid; place-items:center; border-radius:12px; background:#0b2453; color:#f2d07a; font-size:25px; font-weight:800; }
+.video-symbol { background:#b3192e; color:white; font-size:21px; }
+.practice-card p { color:#4c596c; margin:12px 0; font-size:15px; }
+.quick-facts { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+.quick-facts span { background:#eaf0fa; border:1px solid #d9e2f1; border-radius:999px; color:#0b2453; font-size:13px; font-weight:700; padding:5px 10px; }
+.practice-card .quick-note { font-size:12.5px; line-height:1.6; color:#647084; }
+.quick-primary { width:100%; border:0; cursor:pointer; font:700 15px "DM Sans",system-ui,sans-serif; min-height:48px; }
+.quick-primary:disabled { opacity:.48; cursor:not-allowed; transform:none; }
+.quick-primary span { margin-left:5px; }
+.quick-start .quick-primary { margin-top:15px; }
+.quick-progress-label { display:flex; justify-content:space-between; gap:10px; color:#34425b; font-size:13px; font-weight:700; }
+.quick-card progress { width:100%; height:10px; accent-color:#b3192e; }
+.quick-card #quick-prompt { color:#0b2453; font-size:clamp(17px,1.8vw,21px); line-height:1.4; margin:21px 0 15px; outline:none; overflow-wrap:break-word; }
+.quick-answers { display:grid; gap:9px; }
+.quick-option { display:flex; gap:11px; align-items:center; width:100%; min-height:53px; border:1px solid #ced8e8; border-radius:9px; padding:10px 13px; background:#fff; text-align:left; color:#192d49; font:500 15px/1.4 "DM Sans",system-ui,sans-serif; cursor:pointer; touch-action:manipulation; }
+.quick-option[aria-pressed="true"] { border-color:#08285f; background:#e9f0fb; outline:2px solid #08285f; outline-offset:-2px; font-weight:700; }
+.option-letter { flex:0 0 27px; width:27px; height:27px; display:grid; place-items:center; border:1px solid #c9d5e8; border-radius:50%; background:#f0f4fa; font-weight:700; font-size:12px; color:#08285f; }
+.quick-option[aria-pressed="true"] .option-letter { background:#08285f; color:white; border-color:#08285f; }
+.quick-navigation { display:grid; grid-template-columns:1fr 1.5fr; gap:12px; margin-top:18px; }
+.quick-secondary { min-height:48px; padding:8px 14px; border:1px solid #ccd6e6; border-radius:8px; background:white; color:#08285f; font:700 14px "DM Sans",system-ui,sans-serif; cursor:pointer; touch-action:manipulation; }
+.quick-secondary:disabled { opacity:.42; cursor:not-allowed; }
+.quick-restart { margin-top:10px; width:100%; }
+.quick-card .result-eyebrow { color:#657084; text-align:center; font-weight:700; margin:12px 0 2px; }
+.quick-level { width:fit-content; margin:0 auto; background:#08285f; color:#fff; border-radius:12px; padding:8px 26px; font:800 clamp(36px,6vw,56px) "Roboto Condensed",sans-serif; outline:none; }
+.quick-card .quick-score { font-weight:700; text-align:center; color:#08285f; }
+.quick-breakdown { margin:12px 0; display:grid; gap:6px; }
+.quick-band { display:grid; grid-template-columns:57px minmax(0,1fr) 33px; align-items:center; gap:10px; font-size:13px; color:#34425b; }
+.quick-band progress { accent-color:#08285f; }
+.quick-card .quick-recommendation { font-weight:600; color:#08285f; }
+.video-channel { display:grid; gap:2px; margin:14px 0 10px; color:#0b2453; }
+.video-channel strong { font-size:17px; }
+.video-channel span { color:#596679; font-size:13px; }
+.video-stage { width:100%; min-height:200px; aspect-ratio:16/9; overflow:hidden; background:#0b2453; border-radius:10px; }
+.video-stage iframe { display:block; border:0; width:100%; height:100%; min-height:200px; }
+.video-controls { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:11px 0; }
+.video-arrow { border:1px solid #cad4e7; border-radius:7px; width:44px; height:44px; background:#edf2fa; color:#08285f; font:700 26px/1 system-ui,sans-serif; cursor:pointer; touch-action: manipulation; }
+.video-dots { display:flex; gap:3px; justify-content:center; flex:1; }
+.video-dot { border:0; position:relative; background:transparent; width:30px; height:44px; cursor:pointer; touch-action:manipulation; }
+.video-dot::after { content:""; position:absolute; inset:0; margin:auto; width:9px; height:9px; border-radius:50%; background:#aebbd0; }
+.video-dot[aria-current="true"]::after { background:#b3192e; width:12px; height:12px; }
+.video-pause { border:1px solid #cad4e7; border-radius:7px; min-height:44px; padding:8px 10px; color:#08285f; background:#fff; font:700 12px "DM Sans",sans-serif; cursor:pointer; touch-action:manipulation; }
+.video-bottom a { color:#08285f; text-decoration:underline; font-size:13px; font-weight:700; }
+.practice-card button:focus-visible, .practice-card a:focus-visible { outline:3px solid #b78435; outline-offset:3px; }
+.practice-card [hidden] { display:none!important; }
+@media (max-width: 800px) { .practice-grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width: 380px) { .brighton-practice { padding-left:12px; padding-right:12px; } .practice-card { padding:16px; } .video-controls { gap:4px; } .video-dot { width:24px; } .video-pause { padding:6px; } .video-arrow { width:40px; } }
+
+.quick-card #quick-prompt, .quick-card #quick-level { scroll-margin-top: 100px; }
