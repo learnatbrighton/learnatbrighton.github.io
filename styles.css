@@ -443,3 +443,21 @@ main [id] { scroll-margin-top: 88px; }
 .stage-stopped { color:#b3192e; }
 .stage-unreached { color:#687387; }
 .quick-card .quick-stop-message { font-size:14px; line-height:1.5; text-align:center; color:#435269; }
+
+/* Course achievement photography and the approved certification graphics. */
+.courses .course-card { padding:0 0 28px; }
+.courses .course-card .course-photo { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+.courses .course-card h3 { margin:22px 25px 8px; }
+.courses .course-card p { margin:0 25px 16px; }
+.courses .course-card > span { display:block; margin:0 25px; }
+.cert-image-grid { align-items:stretch; }
+.cert-image-grid .cert-graphic-card {
+  min-width:0; padding:0; overflow:hidden; display:flex; flex-direction:column;
+  border:1px solid #e0e6ef; border-top:4px solid var(--navy);
+  background:#fff; box-shadow:0 12px 28px rgba(4,35,73,.08);
+}
+.cert-image-grid .cert-graphic-card.redline { border-top-color:var(--red); }
+.cert-graphic { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#fff; }
+.cert-graphic-actions { margin-top:auto; display:flex; justify-content:center; padding:16px 18px 20px; border-top:1px solid #edf0f4; }
+.cert-graphic-actions .btn { width:100%; text-align:center; padding:10px 14px; font-size:14px; min-height:46px; }
+@media(max-width:640px) { .courses .course-card h3 { margin-top:17px; } .courses .course-card p { margin-bottom:12px; } .cert-graphic-actions { padding:12px; } }
