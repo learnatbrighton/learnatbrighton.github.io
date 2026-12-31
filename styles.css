@@ -192,3 +192,21 @@ footer{text-align:center;padding:38px 20px;background:#fff;color:#566173}footer 
   .hero > .hero-content { padding-top: 0; }
   .hero > .hero-side { justify-self: center; }
 }
+
+/* The photo reel now replaces the About Brighton photograph. */
+.hero { min-height: 0; }
+.about > .about-carousel {
+  min-width: 0;
+  align-self: center;
+  box-shadow: 0 25px 55px rgba(10,34,73,.16);
+}
+.about-carousel .carousel-stage {
+  height: 510px;
+  aspect-ratio: auto;
+}
+.about-carousel .carousel-photo {
+  object-position: center;
+}
+@media (max-width: 640px) {
+  .about-carousel .carousel-stage { height: 335px; }
+}

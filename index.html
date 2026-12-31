@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=campus-1" />
+  <link rel="stylesheet" href="styles.css?v=campus-2" />
   <style>
   body {
     margin: 0;
@@ -115,33 +115,29 @@
           <a href="login.html" class="campus-signin">Sign In <span aria-hidden="true">→</span></a>
           <p id="campus-status" class="campus-status">Use Sign In to open the current login page. Direct login is coming soon.</p>
         </section>
-
-        <section class="brighton-carousel" aria-label="Life at Brighton" aria-roledescription="carousel">
-          <div class="carousel-stage">
-            <img class="carousel-photo is-current" src="hero.webp" alt="Brighton Language Academy students">
-            <img class="carousel-photo" src="lab1.webp" alt="English learning with technology" aria-hidden="true">
-            <img class="carousel-photo" src="kids.webp" alt="Young Brighton students" aria-hidden="true">
-            <img class="carousel-photo" src="lab2.webp" alt="Learning English at Brighton" aria-hidden="true">
-            <img class="carousel-photo" src="play.webp" alt="Students taking part in a learning activity" aria-hidden="true">
-            <p class="carousel-empty" hidden>Photos coming soon.</p>
-            <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
-            <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
-          </div>
-          <div class="carousel-footer">
-            <h2>Life at Brighton</h2>
-            <div class="carousel-controls">
-              <div class="carousel-dots" role="group" aria-label="Choose a photo"></div>
-              <button class="carousel-pause" type="button" aria-label="Pause slideshow">Pause</button>
-            </div>
-          </div>
-        </section>
       </div>
     </section>
 
     <section id="about" class="section split about">
-      <div class="about-photo card-photo">
-        <img src="lab2.webp" alt="Student learning English at Brighton Language Academy" loading="lazy" />
-      </div>
+      <section class="brighton-carousel about-carousel" aria-label="Life at Brighton" aria-roledescription="carousel">
+        <div class="carousel-stage">
+          <img class="carousel-photo is-current" src="lab2.webp" alt="Student learning English at Brighton Language Academy">
+          <img class="carousel-photo" src="lab1.webp" alt="English learning with technology" aria-hidden="true">
+          <img class="carousel-photo" src="kids.webp" alt="Young Brighton students" aria-hidden="true">
+          <img class="carousel-photo" src="hero.webp" alt="Brighton Language Academy students" aria-hidden="true">
+          <img class="carousel-photo" src="play.webp" alt="Students taking part in a learning activity" aria-hidden="true">
+          <p class="carousel-empty" hidden>Photos coming soon.</p>
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+        </div>
+        <div class="carousel-footer">
+          <h2>Life at Brighton</h2>
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="group" aria-label="Choose a photo"></div>
+            <button class="carousel-pause" type="button" aria-label="Pause slideshow">Pause</button>
+          </div>
+        </div>
+      </section>
       <div class="section-copy">
         <span class="kicker">ABOUT BRIGHTON</span>
         <h2>A brighter future starts with communication.</h2>
