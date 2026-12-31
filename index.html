@@ -10,11 +10,57 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <style>
+  body {
+    margin: 0;
+  }
+
+  .brighton-header {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    line-height: 0;
+  }
+
+  .brighton-header a {
+    display: block;
+    width: 100%;
+  }
+
+  .brighton-header img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topbar {
+    justify-content: center;
+    background: #061638;
+    border-bottom: 2px solid #d4af37;
+  }
+
+  .topbar .nav a {
+    color: #ffffff;
+  }
+
+  .menu-toggle {
+    color: #ffffff;
+  }
+</style>
 </head>
 <body>
+  <div class="brighton-header">
+    <a href="#home">
+      <img src="brighton-encabezado.webp"
+           alt="Brighton Language Academy - Brighten Up Your Future!"
+           fetchpriority="high" />
+    </a>
+  </div>
+
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Brighton Language Academy home">
-      <img src="logo.png" alt="Brighton Language Academy" />
     </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
