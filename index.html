@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=campus-1" />
   <style>
   body {
     margin: 0;
@@ -61,7 +61,6 @@
   </div>
 
   <header class="topbar">
-    </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Main navigation">
       <a href="#about">About</a>
@@ -70,7 +69,7 @@
       <a href="#academy">Our Academy</a>
       <a href="#contact">Contact</a>
       <a class="nav-cta" href="https://wa.me/527227794556?text=Hello%20Brighton%20Language%20Academy!%20I%20would%20like%20more%20information." target="_blank" rel="noopener">WhatsApp</a>
-      <a class="nav-cta" href="login.html" target="_blank" rel="noopener">SIGN IN</a>
+      <a class="nav-cta" href="#virtual-campus">SIGN IN</a>
     </nav>
   </header>
 
@@ -89,6 +88,53 @@
         <div class="level-strip" aria-label="Course levels">
           <span>STARTER</span><i>→</i><span>A1</span><i>→</i><span>A2</span><i>→</i><span>B1</span><i>→</i><span>B2</span>
         </div>
+      </div>
+
+      <div class="hero-side">
+        <section id="virtual-campus" class="campus-card" aria-labelledby="campus-title">
+          <div class="campus-heading">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v6c3 3 9 3 12 0v-6M22 9v7"/>
+            </svg>
+            <div>
+              <h2 id="campus-title">Brighton Virtual Campus</h2>
+              <p>Your learning journey continues here.</p>
+            </div>
+          </div>
+          <fieldset class="campus-fields" disabled aria-describedby="campus-status">
+            <div>
+              <label for="campus-username">Username</label>
+              <input id="campus-username" type="text" placeholder="Enter your username" autocomplete="off">
+            </div>
+            <div>
+              <label for="campus-password">Password</label>
+              <input id="campus-password" type="password" placeholder="Enter your password" autocomplete="off">
+            </div>
+            <label class="campus-remember"><input type="checkbox"> Remember me</label>
+          </fieldset>
+          <a href="login.html" class="campus-signin">Sign In <span aria-hidden="true">→</span></a>
+          <p id="campus-status" class="campus-status">Use Sign In to open the current login page. Direct login is coming soon.</p>
+        </section>
+
+        <section class="brighton-carousel" aria-label="Life at Brighton" aria-roledescription="carousel">
+          <div class="carousel-stage">
+            <img class="carousel-photo is-current" src="hero.webp" alt="Brighton Language Academy students">
+            <img class="carousel-photo" src="lab1.webp" alt="English learning with technology" aria-hidden="true">
+            <img class="carousel-photo" src="kids.webp" alt="Young Brighton students" aria-hidden="true">
+            <img class="carousel-photo" src="lab2.webp" alt="Learning English at Brighton" aria-hidden="true">
+            <img class="carousel-photo" src="play.webp" alt="Students taking part in a learning activity" aria-hidden="true">
+            <p class="carousel-empty" hidden>Photos coming soon.</p>
+            <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous photo">‹</button>
+            <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo">›</button>
+          </div>
+          <div class="carousel-footer">
+            <h2>Life at Brighton</h2>
+            <div class="carousel-controls">
+              <div class="carousel-dots" role="group" aria-label="Choose a photo"></div>
+              <button class="carousel-pause" type="button" aria-label="Pause slideshow">Pause</button>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -221,5 +267,78 @@
   <a class="whatsapp-float" href="https://wa.me/527227794556?text=Hello%20Brighton%20Language%20Academy!%20I%20would%20like%20more%20information." target="_blank" rel="noopener" aria-label="Contact Brighton on WhatsApp">WA</a>
 
   <script src="script.js"></script>
+  <script>
+  (() => {
+    const root = document.querySelector('.brighton-carousel');
+    if (!root) return;
+    const photos = Array.from(root.querySelectorAll('.carousel-photo'));
+    const dots = root.querySelector('.carousel-dots');
+    const prev = root.querySelector('.carousel-prev');
+    const next = root.querySelector('.carousel-next');
+    const pause = root.querySelector('.carousel-pause');
+    const empty = root.querySelector('.carousel-empty');
+    let current = 0, timer = null, hovered = false, focused = false;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = motion.matches;
+    function available() {
+      return photos.map((p, i) => p.dataset.failed ? -1 : i).filter(i => i >= 0);
+    }
+    const buttons = photos.map((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'carousel-dot';
+      b.setAttribute('aria-label', 'Show photo ' + (i + 1));
+      b.addEventListener('click', () => { show(i); restart(); });
+      dots.append(b);
+      return b;
+    });
+    function show(i) {
+      const valid = available();
+      if (!valid.includes(i)) i = valid[0] ?? -1;
+      current = i;
+      photos.forEach((p, n) => {
+        p.classList.toggle('is-current', n === i);
+        p.setAttribute('aria-hidden', String(n !== i));
+        buttons[n].hidden = !valid.includes(n);
+        buttons[n].setAttribute('aria-current', n === i ? 'true' : 'false');
+      });
+      empty.hidden = valid.length > 0;
+      prev.hidden = next.hidden = pause.hidden = valid.length < 2;
+    }
+    function step(offset) {
+      const valid = available();
+      if (valid.length < 2) return;
+      const n = valid.indexOf(current);
+      show(valid[(n + offset + valid.length) % valid.length]);
+    }
+    function restart() {
+      clearInterval(timer);
+      timer = null;
+      pause.textContent = paused ? 'Play' : 'Pause';
+      pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      if (!paused && !hovered && !focused && !document.hidden && available().length > 1) {
+        timer = setInterval(() => step(1), 4000);
+      }
+    }
+    prev.addEventListener('click', () => { step(-1); restart(); });
+    next.addEventListener('click', () => { step(1); restart(); });
+    pause.addEventListener('click', () => { paused = !paused; restart(); });
+    root.addEventListener('mouseenter', () => { hovered = true; restart(); });
+    root.addEventListener('mouseleave', () => { hovered = false; restart(); });
+    root.addEventListener('focusin', () => { focused = true; restart(); });
+    root.addEventListener('focusout', e => {
+      if (!root.contains(e.relatedTarget)) { focused = false; restart(); }
+    });
+    document.addEventListener('visibilitychange', restart);
+    motion.addEventListener('change', e => { paused = e.matches; restart(); });
+    photos.forEach(p => {
+      const failed = () => { p.dataset.failed = 'true'; show(current); restart(); };
+      p.addEventListener('error', failed);
+      if (p.complete && !p.naturalWidth) failed();
+    });
+    show(current);
+    restart();
+  })();
+  </script>
 </body>
 </html>
