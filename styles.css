@@ -147,3 +147,48 @@ footer{text-align:center;padding:38px 20px;background:#fff;color:#566173}footer 
 @media (prefers-reduced-motion: reduce) {
   .carousel-photo { transition: none; }
 }
+
+/* Keep decorative backgrounds out of the grid and pin each column. */
+.hero > .hero-overlay,
+.hero > .hero-skyline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero > .hero-skyline { z-index: 0; }
+.hero {
+  grid-template-areas: "intro campus";
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: start;
+  align-content: center;
+}
+.hero > .hero-content {
+  grid-area: intro;
+  align-self: start;
+  padding-top: 12px;
+  min-width: 0;
+}
+.hero > .hero-side {
+  grid-area: campus;
+  align-self: start;
+  min-width: 0;
+  justify-self: end;
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .hero { gap: 24px; padding: 36px 4vw; min-height: 0; }
+  .hero h1 { font-size: clamp(34px, 5vw, 48px); overflow-wrap: anywhere; }
+  .hero .hero-actions .btn { width: 100%; text-align: center; }
+  .hero .hero-actions { gap: 10px; }
+  .hero .level-strip { gap: 6px; }
+  .hero .level-strip span { padding: 5px 8px; font-size: 13px; }
+  .campus-card { padding: 18px; }
+}
+@media (max-width: 720px) {
+  .hero {
+    grid-template-areas: "intro" "campus";
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .hero > .hero-content { padding-top: 0; }
+  .hero > .hero-side { justify-self: center; }
+}
